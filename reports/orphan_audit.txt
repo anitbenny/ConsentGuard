@@ -1,0 +1,5 @@
+Source: runs/governance.json; store: runs/stack_5/a27305b92ffc/consent_service.db
+Stored consent events: 3
+Stored tokens: 4
+Detected orphan tokens: 1
+The orphan was deliberately minted by the authenticated lab test hook. All other stored tokens map to consent events.

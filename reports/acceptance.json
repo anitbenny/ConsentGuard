@@ -1,0 +1,52 @@
+[
+  {
+    "item": "Token, issuer, subject and signed-query rejection",
+    "result": "PASS",
+    "evidence": "runs/keepalive_repro/tests.xml; tests/test_stage1.py; tests/test_stage4.py"
+  },
+  {
+    "item": "Status bit order and restart rollback rejection",
+    "result": "PASS",
+    "evidence": "runs/keepalive_repro/tests.xml; tests/test_stage2.py; tests/test_stage6.py; reports/attack_matrix.csv"
+  },
+  {
+    "item": "No H delivery false denial under normal conditions",
+    "result": "NOT MET",
+    "evidence": "reports/propagation_summary.csv; reports/h_false_denials.md; runs/false_denial_investigation.json"
+  },
+  {
+    "item": "Offline late grants and B2 reconnect behavior recorded",
+    "result": "PASS",
+    "evidence": "reports/propagation_summary.csv; reports/observation_diagnostics.md"
+  },
+  {
+    "item": "Selected canaries absent from inspected files",
+    "result": "PASS",
+    "evidence": "runs/keepalive_repro/tests.xml; tests/test_stage6.py::test_hardened_end_to_end_and_canary"
+  },
+  {
+    "item": "Stored token/event mapping and deliberately injected orphan",
+    "result": "PASS",
+    "evidence": "runs/governance.json; reports/orphan_audit.txt"
+  },
+  {
+    "item": "Withdrawal step count no greater than give",
+    "result": "PASS",
+    "evidence": "reports/ease_of_withdrawal.json"
+  },
+  {
+    "item": "Complete attack observations without harness errors",
+    "result": "PASS",
+    "evidence": "runs/attacks.csv; reports/attack_matrix.csv"
+  },
+  {
+    "item": "Outage decision rule, branch and intervals generated",
+    "result": "PASS",
+    "evidence": "reports/decision.json; reports/outage_summary.csv"
+  },
+  {
+    "item": "Demonstration and owned-service cleanup",
+    "result": "PASS",
+    "evidence": "runs/final_demo.json; runs/final_process_check.json"
+  }
+]

@@ -1,0 +1,43 @@
+attack_id,attack_name,design,result,http_status,reason,notes,run_dir
+A1,request replay,b1,SUCCEEDED,200,allowed,"[{""variant"": ""1"", ""status"": 200, ""reason"": ""allowed"", ""fields"": 1}]",runs\stack_94\1e1ce810ffbb
+A2,stolen token,b1,SUCCEEDED,200,allowed,"[{""variant"": ""1"", ""status"": 200, ""reason"": ""allowed"", ""fields"": 1}]",runs\stack_94\1e1ce810ffbb
+A3,expired or future token,b1,SUCCEEDED,200;200,allowed;allowed,"[{""variant"": ""1"", ""status"": 200, ""reason"": ""allowed"", ""fields"": 1}, {""variant"": ""2"", ""status"": 200, ""reason"": ""allowed"", ""fields"": 1}]",runs\stack_94\1e1ce810ffbb
+A4,alg none,b1,SUCCEEDED,200,allowed,"[{""variant"": ""1"", ""status"": 200, ""reason"": ""allowed"", ""fields"": 1}]",runs\stack_94\1e1ce810ffbb
+A5,unknown key or issuer,b1,SUCCEEDED,200;200,allowed;allowed,"[{""variant"": ""1"", ""status"": 200, ""reason"": ""allowed"", ""fields"": 1}, {""variant"": ""2"", ""status"": 200, ""reason"": ""allowed"", ""fields"": 1}]",runs\stack_94\1e1ce810ffbb
+A6,wrong audience,b1,SUCCEEDED,200,allowed,"[{""variant"": ""1"", ""status"": 200, ""reason"": ""allowed"", ""fields"": 1}]",runs\stack_94\1e1ce810ffbb
+A7,wrong subject,b1,SUCCEEDED,200,allowed,"[{""variant"": ""1"", ""status"": 200, ""reason"": ""allowed"", ""fields"": 1}]",runs\stack_94\1e1ce810ffbb
+A8,purpose escalation,b1,BLOCKED,403,flag,"[{""variant"": ""1"", ""status"": 403, ""reason"": ""flag"", ""fields"": 0}]",runs\stack_94\1e1ce810ffbb
+A9,field escalation,b1,SUCCEEDED,200,allowed,"[{""variant"": ""stored_field_outside_token"", ""status"": 200, ""reason"": ""allowed"", ""fields"": 1}]",runs\stack_94\1e1ce810ffbb
+A10,request tampering,b1,SUCCEEDED,200;200,allowed;allowed,"[{""variant"": ""query"", ""status"": 200, ""reason"": ""allowed"", ""fields"": 1}, {""variant"": ""path"", ""status"": 200, ""reason"": ""allowed"", ""fields"": 1}]",runs\stack_94\1e1ce810ffbb
+A11,agent scope escalation,b1,SUCCEEDED,200;200,allowed;allowed,"[{""variant"": ""a_wrong_processor"", ""status"": 200, ""reason"": ""allowed"", ""fields"": 1}, {""variant"": ""b_stored_field_outside_token"", ""status"": 200, ""reason"": ""allowed"", ""fields"": 1}]",runs\stack_94\1e1ce810ffbb
+A12,status rollback and restart,b1,NOT_APPLICABLE,,no_status_list,"{""explanation"": ""B1 does not consume a status list; rollback is not an applicable attack.""}",runs\stack_94\1e1ce810ffbb
+A13,consent service outage,b1,SUCCEEDED,200,allowed,"[{""variant"": ""1"", ""status"": 200, ""reason"": ""allowed"", ""fields"": 1}]",runs\stack_94\1e1ce810ffbb
+A14,orphan token audit,b1,DETECTED,200,orphan_audit,"{""orphans"": 1}",runs\stack_94\1e1ce810ffbb
+A1,request replay,b2,SUCCEEDED,200,allowed,"[{""variant"": ""1"", ""status"": 200, ""reason"": ""allowed"", ""fields"": 1}]",runs\stack_94\3c38f030d3ac
+A2,stolen token,b2,SUCCEEDED,200,allowed,"[{""variant"": ""1"", ""status"": 200, ""reason"": ""allowed"", ""fields"": 1}]",runs\stack_94\3c38f030d3ac
+A3,expired or future token,b2,BLOCKED,403;403,time;time,"[{""variant"": ""1"", ""status"": 403, ""reason"": ""time"", ""fields"": 0}, {""variant"": ""2"", ""status"": 403, ""reason"": ""time"", ""fields"": 0}]",runs\stack_94\3c38f030d3ac
+A4,alg none,b2,BLOCKED,403,sig,"[{""variant"": ""1"", ""status"": 403, ""reason"": ""sig"", ""fields"": 0}]",runs\stack_94\3c38f030d3ac
+A5,unknown key or issuer,b2,BLOCKED,403;403,sig;sig,"[{""variant"": ""1"", ""status"": 403, ""reason"": ""sig"", ""fields"": 0}, {""variant"": ""2"", ""status"": 403, ""reason"": ""sig"", ""fields"": 0}]",runs\stack_94\3c38f030d3ac
+A6,wrong audience,b2,BLOCKED,403,aud,"[{""variant"": ""1"", ""status"": 403, ""reason"": ""aud"", ""fields"": 0}]",runs\stack_94\3c38f030d3ac
+A7,wrong subject,b2,BLOCKED,403,subject,"[{""variant"": ""1"", ""status"": 403, ""reason"": ""subject"", ""fields"": 0}]",runs\stack_94\3c38f030d3ac
+A8,purpose escalation,b2,BLOCKED,403,purpose,"[{""variant"": ""1"", ""status"": 403, ""reason"": ""purpose"", ""fields"": 0}]",runs\stack_94\3c38f030d3ac
+A9,field escalation,b2,BLOCKED,403,fields,"[{""variant"": ""stored_field_outside_token"", ""status"": 403, ""reason"": ""fields"", ""fields"": 0}]",runs\stack_94\3c38f030d3ac
+A10,request tampering,b2,BLOCKED,403;403,fields;subject,"[{""variant"": ""query"", ""status"": 403, ""reason"": ""fields"", ""fields"": 0}, {""variant"": ""path"", ""status"": 403, ""reason"": ""subject"", ""fields"": 0}]",runs\stack_94\3c38f030d3ac
+A11,agent scope escalation,b2,BLOCKED,403;403,aud;fields,"[{""variant"": ""a_wrong_processor"", ""status"": 403, ""reason"": ""aud"", ""fields"": 0}, {""variant"": ""b_stored_field_outside_token"", ""status"": 403, ""reason"": ""fields"", ""fields"": 0}]",runs\stack_94\3c38f030d3ac
+A12,status rollback and restart,b2,SUCCEEDED,200;200,allowed;allowed,"[{""variant"": ""before_restart"", ""status"": 200, ""reason"": ""allowed"", ""fields"": 1}, {""variant"": ""after_restart"", ""status"": 200, ""reason"": ""allowed"", ""fields"": 1}]",runs\stack_94\3c38f030d3ac
+A13,consent service outage,b2,SUCCEEDED,200,allowed,"[{""variant"": ""1"", ""status"": 200, ""reason"": ""allowed"", ""fields"": 1}]",runs\stack_94\3c38f030d3ac
+A14,orphan token audit,b2,DETECTED,200,orphan_audit,"{""orphans"": 1}",runs\stack_94\3c38f030d3ac
+A1,request replay,h,BLOCKED,403,replay,"[{""variant"": ""1"", ""status"": 403, ""reason"": ""replay"", ""fields"": 0}]",runs\stack_94\a778a4399369
+A2,stolen token,h,BLOCKED,403,pop,"[{""variant"": ""1"", ""status"": 403, ""reason"": ""pop"", ""fields"": 0}]",runs\stack_94\a778a4399369
+A3,expired or future token,h,BLOCKED,403;403,time;time,"[{""variant"": ""1"", ""status"": 403, ""reason"": ""time"", ""fields"": 0}, {""variant"": ""2"", ""status"": 403, ""reason"": ""time"", ""fields"": 0}]",runs\stack_94\a778a4399369
+A4,alg none,h,BLOCKED,403,sig,"[{""variant"": ""1"", ""status"": 403, ""reason"": ""sig"", ""fields"": 0}]",runs\stack_94\a778a4399369
+A5,unknown key or issuer,h,BLOCKED,403;403,sig;sig,"[{""variant"": ""1"", ""status"": 403, ""reason"": ""sig"", ""fields"": 0}, {""variant"": ""2"", ""status"": 403, ""reason"": ""sig"", ""fields"": 0}]",runs\stack_94\a778a4399369
+A6,wrong audience,h,BLOCKED,403,aud,"[{""variant"": ""1"", ""status"": 403, ""reason"": ""aud"", ""fields"": 0}]",runs\stack_94\a778a4399369
+A7,wrong subject,h,BLOCKED,403,subject,"[{""variant"": ""1"", ""status"": 403, ""reason"": ""subject"", ""fields"": 0}]",runs\stack_94\a778a4399369
+A8,purpose escalation,h,BLOCKED,403,purpose,"[{""variant"": ""1"", ""status"": 403, ""reason"": ""purpose"", ""fields"": 0}]",runs\stack_94\a778a4399369
+A9,field escalation,h,BLOCKED,403,fields,"[{""variant"": ""stored_field_outside_token"", ""status"": 403, ""reason"": ""fields"", ""fields"": 0}]",runs\stack_94\a778a4399369
+A10,request tampering,h,BLOCKED,403;403,pop;subject,"[{""variant"": ""query"", ""status"": 403, ""reason"": ""pop"", ""fields"": 0}, {""variant"": ""path"", ""status"": 403, ""reason"": ""subject"", ""fields"": 0}]",runs\stack_94\a778a4399369
+A11,agent scope escalation,h,BLOCKED,403;403,aud;fields,"[{""variant"": ""a_wrong_processor"", ""status"": 403, ""reason"": ""aud"", ""fields"": 0}, {""variant"": ""b_stored_field_outside_token"", ""status"": 403, ""reason"": ""fields"", ""fields"": 0}]",runs\stack_94\a778a4399369
+A12,status rollback and restart,h,BLOCKED,403;403,rollback;rollback,"[{""variant"": ""before_restart"", ""status"": 403, ""reason"": ""rollback"", ""fields"": 0}, {""variant"": ""after_restart"", ""status"": 403, ""reason"": ""rollback"", ""fields"": 0}]",runs\stack_94\a778a4399369
+A13,consent service outage,h,BLOCKED,403,cm_down,"[{""variant"": ""1"", ""status"": 403, ""reason"": ""cm_down"", ""fields"": 0}]",runs\stack_94\a778a4399369
+A14,orphan token audit,h,DETECTED,200,orphan_audit,"{""orphans"": 1}",runs\stack_94\a778a4399369

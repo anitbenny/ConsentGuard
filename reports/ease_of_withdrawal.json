@@ -1,0 +1,16 @@
+{
+  "repetitions": 30,
+  "raw_file": "runs/stack_4/76acd66804f1/ease.csv",
+  "raw_sha256": "d641ba650908e13cbc1467f3d867bd783ef18d2c1d445ca506c1fefcfc0226d6",
+  "give": {
+    "steps": 3,
+    "median_seconds": 0.1981737000060093,
+    "n": 30
+  },
+  "withdraw": {
+    "steps": 2,
+    "median_seconds": 0.3740890999979456,
+    "n": 30
+  },
+  "pass": true
+}
