@@ -1,0 +1,3 @@
+# Preserve exact source bytes for hash-checked experiment provenance.
+# Text files remain diffable; automatic newline conversion is disabled.
+* -text
